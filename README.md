@@ -95,39 +95,6 @@
 
 ---
 
-## Persiapan sebelum demo
-
-Yang **bertahan** saat node atau project di-restart: isi `/root` (semua script, `/root/debs`, `/root/baseline`) dan `/etc/network` (konfigurasi IP host). Yang **hilang** di router: IP, rute, `ip_forward`, aturan `iptables`, `resolv.conf`. Listener soal 7-8 juga mati. Program hasil `apt` bisa hilang setelah reset.
-
-Urutan pemulihan:
-
-1. Start semua node. Host langsung mendapat IP sendiri dari `/etc/network/interfaces` (soal 6).
-2. **Gendou dulu:** `bash /root/gendou.sh`. Script ini memulihkan DHCP, IP, forwarding, 21 rute, NAT, dan firewall.
-3. Router lain (urutan bebas), selalu cek prompt `root@NAMA` sebelum menempel:
-   ```
-   bash /root/<nama>.sh
-   ```
-   Nama huruf kecil: `hikari kaworu asuka kensuke ritsuko kaji misato shigeru makoto fuyutsuki maya toji yui rei mari shinji`.
-4. Isi DNS router yang perlu mengunduh (Shigeru, Misato, Gendou):
-   ```
-   grep -q nameserver /etc/resolv.conf || echo "nameserver 192.168.122.1" > /etc/resolv.conf
-   ```
-5. Nyalakan layanan: `bash /root/casper.sh`, `bash /root/balthasar.sh`, `bash /root/melchior.sh`, `bash /root/pen-pen.sh`, `bash /root/tokyo3-core.sh`. Kalau paket hilang, script memasang ulang `netcat-traditional` sendiri. Karena itu Gendou harus sudah online.
-6. Cek cepat:
-
-   ```
-   # di Gendou
-   ip route | wc -l          # harus 31
-   ping -c 2 8.8.8.8
-   # di Armisael
-   ping -c 2 192.237.4.74    # Lilith, TTL 60
-   ping -c 2 8.8.8.8
-   ```
-
-Kalau satu link macet satu arah (ARP `FAILED`, `Destination Host Unreachable` dari router sendiri) padahal konfigurasi benar, lihat [Kendala](#kendala-dan-catatan-teknis).
-
----
-
 # Babak 1: Membangun Geofront
 
 ## Soal 1: Markas tanpa peta (VLSM)
